@@ -1,4 +1,5 @@
 package lesVues;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -19,6 +20,7 @@ public class VueConnexion extends JPanel {
 		
 		add(utilisateur);
 		
+		
 		add(new JLabel("Mot de Passe :"));
 		
 		motDePasse = new JPasswordField();
@@ -31,7 +33,7 @@ public class VueConnexion extends JPanel {
 		
 		add(boutonConnexion);
 		
-		boutonConnexion.addActionListener (new ActionConnexion());
+		boutonConnexion.addActionListener(new ActionConnexion());
 		
 	}
 	
@@ -39,11 +41,13 @@ public class VueConnexion extends JPanel {
 		
 		public void actionPerformed(ActionEvent e) {
 			
+			// APPEL DU MODELE POUR RECUPERATION MDP ET NOM UTILISATEUR POUR COMPARAISON
+			
 			String texteUtilisateur = utilisateur.getText();
 			String MDP = new String(motDePasse.getPassword()); //le new string dans le string MDP permet de transformer le motdepasse en string sinon, il peut pas etre mis dans un strign car c'est un char
 			
 			if (texteUtilisateur.equals("admin") && MDP.equals("1234")) {
-				fenetre.afficherPanel(new VueConsultation(utilisateurs));
+				VueMenu.afficherPanel(new VueMenu(/* A COMPLETER */));
 			}
 			else {
 				JOptionPane.showMessageDialog(null,"identifiants incorrectes");
