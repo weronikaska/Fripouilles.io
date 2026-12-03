@@ -25,5 +25,7 @@ public class Role {
 		this.libelleRole = unLibelle;
 	}
 	
-	
+	public String toString() {
+		return "id du role: "+this.idRole+", le role:"+this.libelleRole;
+	}
 }
