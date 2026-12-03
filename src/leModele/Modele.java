@@ -119,8 +119,33 @@ public class Modele {
 		
 	}
 	
-	public
 	
+	//-----------RECHERCHER DU ROLE DE L'UTILISATEUR-------------------------
+	public static int getIdRole(String login, String mdp) {
+		String req = null;
+		int rep = 0;
+		try {
+			req= ("SELECT  idRole "
+				+ "FROM role "
+				+"WHERE role.idRole=utilisateur.idRole"
+				+ "AND login = ? AND mdp = ?;");
+			pst = connexion.prepareStatement(req);
+			pst.setString(1, login);
+			pst.setString(2, mdp);
+			
+			rs = pst.executeQuery();
+			if(rs.next()) {
+				rep = rs.getInt(1);
+			}
+			rs.close();
+			pst.close();
+			
+		}catch(SQLException erreurAjout) {
+			System.out.println("probleme lors de l'affichage ");
+		}
+		return rep;
+		
+	}
 
 
 }
