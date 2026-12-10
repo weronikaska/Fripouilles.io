@@ -17,5 +17,7 @@ public class CatVetement {
 		this.libelleCat = unLibelleCat;
 	}
 	 
-	public String                                  
+	public String toString() {
+		return "la categorie = "+this.libelleCat+ ".";
+	}
 }
