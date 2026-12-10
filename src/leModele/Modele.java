@@ -6,6 +6,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+
+import classMetier.Taille;
 
 public class Modele {
 	private static Connection connexion = null;
@@ -39,7 +42,7 @@ public class Modele {
 	
 	/*
 	 * 
-	 *patie utlisateur 
+	 *----------------------Patie utlisateur ---------------------------------
 	 *
 	 */
 	
@@ -63,7 +66,7 @@ public class Modele {
 			}
 			rs.close();
 			pst.close();
-		}catch(SQLException erreurAjout){
+		}catch(SQLException erreurVerifUser){
 			System.out.println("Erreur lors de la connexion");
 		}
 		return rep;
@@ -85,7 +88,7 @@ public class Modele {
 			rs.close();
 			pst.close();
 			
-		}catch(SQLException erreurAjout) {
+		}catch(SQLException erreurConnexionUser) {
 			System.out.println("probleme lors de l'affichage ");
 		}
 		return rep;		
@@ -112,7 +115,7 @@ public class Modele {
 			rs.close();
 			pst.close();
 			
-		}catch(SQLException erreurAjout) {
+		}catch(SQLException erreurAffichage) {
 			System.out.println("probleme lors de l'affichage ");
 		}
 		return rep;
@@ -140,11 +143,46 @@ public class Modele {
 			rs.close();
 			pst.close();
 			
-		}catch(SQLException erreurAjout) {
+		}catch(SQLException erreurAffichage) {
 			System.out.println("probleme lors de l'affichage ");
 		}
 		return rep;
 		
+	}
+	
+	
+	/*
+	 * 
+	 *-------------------------Patie Taille -----------------------------
+	 *
+	 */
+	
+	
+//Retourne toutes les tailles qui se trouve dans la bdd
+	
+	public static ArrayList<Taille> getTaille() {
+		ArrayList <Taille> lesTailles = new ArrayList <Taille>();
+		String req = null;
+		String uneTaille = null;
+		try {
+			req =("SELECT * FROM taille;");
+			rs = st.executeQuery(req);
+			while(rs.next()) {
+				uneTaille = rs.getString("laTaille");
+				Taille laTailleV = new Taille(uneTaille);
+				lesTailles.add(laTailleV);
+			}
+			rs.close();
+		}catch(SQLException erreurAffichage) {
+			 System.out.println("erreur d'affichage de la liste ");
+		}
+		
+		for (Taille laTailleV : lesTailles) {
+	        System.out.println("La taille = " + laTailleV.getLaTaille()+ ".");
+	    }
+
+		return lesTailles;
+	
 	}
 
 
