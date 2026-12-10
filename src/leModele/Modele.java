@@ -10,7 +10,7 @@ import java.sql.Statement;
 public class Modele {
 	private static Connection connexion = null;
 	private static Statement st = null;
-	private static ResultSet  rs = null;
+	private static ResultSet rs = null;
 	private static PreparedStatement pst = null;
 	
 	/*
@@ -21,7 +21,7 @@ public class Modele {
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			
-			connexion = DriverManager.getConnection("jdbc:mysql://172.16.203.102/Fripouille?zeroDateTimeBehavior=CONVERT_TO_NULL&serverTimezone=UTC", "sio", "slam");
+			connexion = DriverManager.getConnection("jdbc:mysql://172.16.203.101/Fripouille?zeroDateTimeBehavior=CONVERT_TO_NULL&serverTimezone=UTC", "sio", "slam");
 			st = connexion.createStatement(); //objet qui va nous permettre d'executé des requete
 
 		}
