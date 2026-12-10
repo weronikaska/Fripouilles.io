@@ -17,4 +17,5 @@ public class CatVetement {
 		this.libelleCat = unLibelleCat;
 	}
 	 
+	public String                                  
 }
