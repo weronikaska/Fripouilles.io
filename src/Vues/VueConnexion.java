@@ -1,4 +1,6 @@
-import lesControleurs.*;
+package Vues;
+
+import Controleurs.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -34,6 +36,8 @@ public class VueConnexion extends JPanel {
 		
 		boutonConnexion.addActionListener(new ActionConnexion());
 		
+		setVisible(true);
+		
 	}
 	
 	class ActionConnexion implements ActionListener {
@@ -48,7 +52,8 @@ public class VueConnexion extends JPanel {
 			
 			// MODIFICATION ENTR2 DU IF AVEC INFO DU MODELE/ DE LA BDD
 			if (texteUtilisateur.equals("admin") && MDP.equals("1234")) {
-				VueMenu.afficherPanel(new VueMenu(/* A COMPLETER */));
+				System.out.println("Bien");
+				//VueMenu.afficherPanel(new VueMenu(/* A COMPLETER */));
 			}
 			else {
 				JOptionPane.showMessageDialog(null,"identifiants incorrectes");
