@@ -1,5 +1,3 @@
-package lesVues;
-
 import lesControleurs.*;
 import javax.swing.*;
 import java.awt.*;

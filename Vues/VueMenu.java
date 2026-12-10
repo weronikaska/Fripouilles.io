@@ -1,5 +1,3 @@
-package lesVues;
-
 import javax.swing.*;
 import java.awt.*;
 

@@ -1,8 +1,3 @@
-package lesControleurs;
-
-import lesVues.*;
-import leModele.*;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;

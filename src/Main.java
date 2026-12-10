@@ -1,6 +1,3 @@
-package main;
-
-import lesVues.*;
 
 public class Main {
 
