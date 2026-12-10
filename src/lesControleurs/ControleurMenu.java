@@ -1,6 +1,7 @@
 package lesControleurs;
 
 import lesVues.*;
+import leModele.*;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -16,38 +17,41 @@ public class ControleurMenu implements ActionListener {
 
         this.laVue = uneVue;
 
-        laVue.getBoutonMarques().addActionListener(this);
-        laVue.getBoutonModeles().addActionListener(this);
-        laVue.getBoutonVoitures().addActionListener(this);
-        laVue.getBoutonAgences().addActionListener(this);
+        
 
     }
 
+    
+    // EQUIVALENT DE IF ELSE AVEC SWITCH POUR 1 CONTROLEUR D AFFICHAGE DE TOUTES LES VUES 
     public void actionPerformed(ActionEvent e) {
 
         Object source = e.getSource();
 
         if (source == laVue.getBoutonMarques()) {
-            new ControleurMarque(new VueMarque());
+            new ControleurMenu(new VueMenu());
         }
-        else if (source == laVue.getBoutonModeles()) {
-            new ControleurModeleVoiture(new VueModeleVoiture());
+        else {
+        	if (source == laVue.getBoutonModeles()) {
+        		new ControleurModeleVoiture(new VueModeleVoiture());
+        	}
+        	else {
+        		if (source == laVue.getBoutonVoitures()) {
+        			new ControleurVoiture(new VueVoiture());
+        		}
+        		else {
+        			if (source == laVue.getBoutonAgences()) {
+        				new ControleurAgence(new VueAgence());
+        			}
+        		}
+        	}
         }
-        else if (source == laVue.getBoutonVoitures()) {
-            new ControleurVoiture(new VueVoiture());
-        }
-        else if (source == laVue.getBoutonAgences()) {
-            new ControleurAgence(new VueAgence());
-        }
-
     }
 
 
     // AGIT COMME LE MAIN POUR PERMETTRE L'AFFICHAGE DE LA VUE ET DU MODELE EN MEME TEMPS + VERIF CONNECTION BDD ET DRIVER
     public static void main(String[] args) {
 
-        Modele.connectionDriver();
-        Modele.connectionBDD();
+        Modele.connexion();
 
         if (Modele.estConnecte()) {
             new ControleurMenu(new VueMenu());
