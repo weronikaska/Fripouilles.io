@@ -13,7 +13,7 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.event.ListSelectionListener;
 
-public class ControleurConnexion {
+public class ControleurConnexion implements JFrame{
 
     private VueConnexion laVue;
 

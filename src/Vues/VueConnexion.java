@@ -5,11 +5,16 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.*;
+
 
 public class VueConnexion extends JPanel {
 	
 	private JTextField utilisateur;
 	private JPasswordField motDePasse;
+
+
+	
 	
 	public VueConnexion () {
 		
@@ -36,7 +41,7 @@ public class VueConnexion extends JPanel {
 		
 		boutonConnexion.addActionListener(new ActionConnexion());
 		
-		// setVisible(true);
+		setVisible(true); 
 		
 	}
 	
