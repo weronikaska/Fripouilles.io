@@ -22,6 +22,8 @@ public class Modele {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			
 			connexion = DriverManager.getConnection("jdbc:mysql://172.16.203.101/Fripouille?zeroDateTimeBehavior=CONVERT_TO_NULL&serverTimezone=UTC", "sio", "slam");
+			// connexion = DriverManager.getConnection("jdbc:mysql://172.16.203.101/Fripouille?zeroDateTimeBehavior=CONVERT_TO_NULL&serverTimezone=UTC", "sio", "slam");
+			// connexion = DriverManager.getConnection("jdbc:mysql://172.16.203.101/Fripouille?zeroDateTimeBehavior=CONVERT_TO_NULL&serverTimezone=UTC", "sio", "slam");
 			st = connexion.createStatement(); //objet qui va nous permettre d'executé des requete
 
 		}
@@ -46,7 +48,7 @@ public class Modele {
 	
 	//-----------------CONNEXION DE L'UTLISATEUR-------------------- 
 	public static boolean verifUser(String login, String mdp) {
-		String req=null;
+		String req = null;
 		Boolean rep = false;
 		
 		try {
@@ -58,12 +60,13 @@ public class Modele {
 			rs = pst.executeQuery();
 	        rs.next();
 			if (rs.getInt(1) > 0) {
-				//l'utlisateur existe et affiffage de la page principale
+				//l'utlisateur existe et affichage de la page principale
 				rep = true;
 			}
 			rs.close();
 			pst.close();
-		}catch(SQLException erreurAjout){
+		}
+		catch(SQLException erreurAjout){
 			System.out.println("Erreur lors de la connexion");
 		}
 		return rep;
@@ -96,10 +99,11 @@ public class Modele {
 	public static String getRole(String login, String mdp) {
 		String req = null;
 		String rep = null;
+		
 		try {
 			req= ("SELECT  libelleRole "
 				+ "FROM role "
-				+"WHERE role.idRole=utilisateur.idRole"
+				+ "WHERE role.idRole = utilisateur.idRole"
 				+ "AND login = ? AND mdp = ?;");
 			pst = connexion.prepareStatement(req);
 			pst.setString(1, login);
@@ -112,7 +116,8 @@ public class Modele {
 			rs.close();
 			pst.close();
 			
-		}catch(SQLException erreurAjout) {
+		}
+		catch(SQLException erreurAjout) {
 			System.out.println("probleme lors de l'affichage ");
 		}
 		return rep;

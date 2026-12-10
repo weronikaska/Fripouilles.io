@@ -99,7 +99,7 @@ class ActionConsultation implements ActionListener {
 		
 		public void actionPerformed(ActionEvent e) {
 			
-			//afficherPanel(new PanelConsultation(menagerie));
+			//afficherPanel(new PanelConsultation());
 			
 		}
 	}
@@ -108,7 +108,7 @@ class ActionConsultation implements ActionListener {
 		
 		public void actionPerformed(ActionEvent e) {
 			
-			//afficherPanel(new PanelAjout(menagerie));
+			//afficherPanel(new PanelAjout());
 			
 		}
 		
@@ -118,7 +118,7 @@ class ActionConsultation implements ActionListener {
 		
 		public void actionPerformed(ActionEvent e) {
 			
-			//afficherPanel(new PanelSuppression(menagerie));
+			//afficherPanel(new PanelSuppression());
 			
 		}
 	}
@@ -127,7 +127,7 @@ class ActionConsultation implements ActionListener {
 		
 		public void actionPerformed(ActionEvent e) {
 			
-			//afficherPanel(new PanelRecherche(menagerie));
+			//afficherPanel(new PanelRecherche());
 			
 		}
 	}
