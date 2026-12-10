@@ -39,9 +39,11 @@ public class Modele {
 		}
 	 }
 	
+	// RAJOUTER METHODE VERIFICATION CONNEXION BDD 
+	
 	/*
 	 * 
-	 *patie utlisateur 
+	 *partie utilisateur 
 	 *
 	 */
 	
