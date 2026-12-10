@@ -11,4 +11,16 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import javax.swing.event.ListSelectionListener;
 
+public class ControleurConnexion {
+
+    private VueConnexion laVue;
+
+    public ControleurConnexion(VueConnexion uneVue) {
+
+        this.laVue = uneVue;
+
+    }
+
+}

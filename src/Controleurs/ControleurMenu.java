@@ -1,12 +1,11 @@
 package Controleurs;
 
 import Vues.*;
+import leModele.*;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
-
-import leModele.*;
 
 
 public class ControleurMenu implements ActionListener {
@@ -21,12 +20,26 @@ public class ControleurMenu implements ActionListener {
 
     
     // EQUIVALENT DE IF ELSE AVEC SWITCH POUR 1 CONTROLEUR D AFFICHAGE DE TOUTES LES VUES 
-    
     public void actionPerformed(ActionEvent e) {
 
         Object source = e.getSource();
         
         /*
+        switch(source) {
+        	case "connexion":
+        		
+        		new ControleurConnexion(new VueConnexion());
+        		
+        		break;
+        		
+        		
+    		case "catalogue":
+
+    			
+    		
+        }
+
+
         if (source == laVue.getBoutonMarques()) {
             new ControleurMenu(new VueMenu());
         }
@@ -47,7 +60,7 @@ public class ControleurMenu implements ActionListener {
         }
         */
     }
-}
+
 	
 
     // AGIT COMME LE MAIN POUR PERMETTRE L'AFFICHAGE DE LA VUE ET DU MODELE EN MEME TEMPS + VERIF CONNECTION BDD ET DRIVER
@@ -66,4 +79,4 @@ public class ControleurMenu implements ActionListener {
 
     }
     */
-
+}
