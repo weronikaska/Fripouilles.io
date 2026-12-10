@@ -33,6 +33,7 @@ public class VueConnexion extends JPanel {
 		
 		add(motDePasse);
 		
+		
 		JButton boutonConnexion = new JButton("Connexion");
 		
 		add(new JLabel());
