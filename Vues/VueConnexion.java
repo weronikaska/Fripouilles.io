@@ -1,5 +1,4 @@
-package lesVues;
-
+import lesControleurs.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -46,6 +45,8 @@ public class VueConnexion extends JPanel {
 			String texteUtilisateur = utilisateur.getText();
 			String MDP = new String(motDePasse.getPassword()); //le new string dans le string MDP permet de transformer le motdepasse en string sinon, il peut pas etre mis dans un strign car c'est un char
 			
+			
+			// MODIFICATION ENTR2 DU IF AVEC INFO DU MODELE/ DE LA BDD
 			if (texteUtilisateur.equals("admin") && MDP.equals("1234")) {
 				VueMenu.afficherPanel(new VueMenu(/* A COMPLETER */));
 			}
