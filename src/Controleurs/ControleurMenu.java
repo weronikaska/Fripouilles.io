@@ -1,5 +1,7 @@
 package Controleurs;
 
+import Vues.*;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
@@ -45,6 +47,7 @@ public class ControleurMenu implements ActionListener {
         }
         */
     }
+}
 	
 
     // AGIT COMME LE MAIN POUR PERMETTRE L'AFFICHAGE DE LA VUE ET DU MODELE EN MEME TEMPS + VERIF CONNECTION BDD ET DRIVER
