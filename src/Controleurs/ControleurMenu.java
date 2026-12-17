@@ -15,9 +15,9 @@ public class ControleurMenu /*implements ActionListener*/ {
     public ControleurMenu(VueMenu uneVue) {
 
         this.laVue = uneVue;
-        
-        
 
     }
+    
+    
 	
 }

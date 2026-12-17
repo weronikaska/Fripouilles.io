@@ -6,6 +6,19 @@ import java.awt.*;
 public class VueMenu extends JFrame {
 
 	private JMenuBar barreMenu;
+	private JMenuBar secondMenu;
+	private JMenuBar troisMenu;
+	private JMenu menuGestion;
+	private JMenu deuxMenu;
+	private JMenu unTrois;
+	private JMenuItem utilse;
+	private JMenuItem user;
+	private JMenuItem oui;
+	private JMenuItem non;
+	private JMenuItem ah;
+	private JMenuItem beh;
+	
+	
 	private JPanel panelMain;
 	
     public VueMenu() {
@@ -21,7 +34,38 @@ public class VueMenu extends JFrame {
         panelMain = new JPanel(new GridLayout(5, 1, 10, 10));
         panelMain.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
         
+        this.secondMenu = new JMenuBar();
+        
+        this.deuxMenu = new JMenu("Une Gestion");
+        
+        this.non = new JMenuItem("Un Menu");
+        
+        deuxMenu.add(non);
+        
+        secondMenu.add(deuxMenu);
+        
+        setJMenuBar(secondMenu);
+        
+        
+        
         this.barreMenu = new JMenuBar();
+        
+        this.menuGestion = new JMenu("Gestion des menus");
+        
+        this.utilse = new JMenuItem("Premier Menu");
+        this.user = new JMenuItem("Deuxieme Menu");
+        this.oui = new JMenuItem("Troisieme Menu");
+        
+        menuGestion.add(utilse);
+		
+		menuGestion.add(user);
+		
+		menuGestion.add(oui);
+		
+		
+		barreMenu.add(menuGestion);
+        
+        setJMenuBar(barreMenu);
         
         setVisible(true);
 

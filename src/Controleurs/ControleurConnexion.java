@@ -11,7 +11,7 @@ import javax.swing.*;
 
 public class ControleurConnexion implements ActionListener {
 
-	VueConnexion vue;
+	private VueConnexion vue;
 	
     public ControleurConnexion(VueConnexion uneVue) {
         
@@ -23,7 +23,6 @@ public class ControleurConnexion implements ActionListener {
     
     public void actionPerformed(ActionEvent e) {
 		
-		// APPEL DU MODELE POUR RECUPERATION MDP ET NOM UTILISATEUR POUR COMPARAISON
 		Object source = e.getSource();
 		String user = null;
 		String MDP;

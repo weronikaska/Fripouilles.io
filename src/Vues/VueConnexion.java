@@ -1,16 +1,11 @@
 package Vues;
 
-import Controleurs.*;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 
 public class VueConnexion extends JFrame {
 	
-
-	private static final long serialVersionUID = 1L;
 	private JTextField utilisateur;
 	private JPasswordField motDePasse;
 	private JButton boutonConnexion;
