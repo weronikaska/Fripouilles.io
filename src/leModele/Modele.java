@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import classMetier.Taille;
 
 public class Modele {
+	
 	private static Connection connexion = null;
 	private static Statement st = null;
 	private static ResultSet rs = null;
@@ -39,7 +40,24 @@ public class Modele {
 			System.out.println("Connexion ko ou erreur sql");
 			erreurConnection.printStackTrace();
 		}
-	 }
+	}
+	
+	public static boolean estConnecte() {
+
+        boolean rep = false;
+
+        try {
+            if (connexion != null && !connexion.isClosed()) {
+                rep = true;
+            }
+        }
+        catch (SQLException error) {
+            error.printStackTrace();
+        }
+
+        return rep;
+
+    }
 	
 	/*
 	 * 
@@ -50,48 +68,61 @@ public class Modele {
 	
 	//-----------------CONNEXION DE L'UTLISATEUR-------------------- 
 	public static boolean verifUser(String login, String mdp) {
+		
 		String req=null;
 		Boolean rep = false;
 		
 		try {
-			req="SELECT COUNT(*) FROM user WHERE login = ? AND mdp = ?;";
+			req="SELECT COUNT(*) FROM utilisateurs WHERE login = ? AND mdp = ?;";
 	        pst = connexion.prepareStatement(req);
 	        pst.setString(1, login);
 	        pst.setString(2, mdp);
 	        
 			rs = pst.executeQuery();
 	        rs.next();
+	        
 			if (rs.getInt(1) > 0) {
-				//l'utlisateur existe et affiffage de la page principale
-				rep = true;
+				rep = true; //l'utlisateur existe et affichage de la page principale
 			}
+			
 			rs.close();
 			pst.close();
-		}catch(SQLException erreurVerifUser){
+			
+		}
+		catch(SQLException erreurVerifUser) {
 			System.out.println("Erreur lors de la connexion");
 		}
+		
 		return rep;
 	}
 	
+	
+	
 	public static String getLoginUser(String login, String mdp) {
+		
 		String req = null;
 		String rep = null;
+		
 		try {
-			req= ("SELECT  login FROM user WHERE login = ? AND mdp = ?;");
+			req= ("SELECT login FROM utilisateurs WHERE login = ? AND mdp = ?;");
 			pst = connexion.prepareStatement(req);
 			pst.setString(1, login);
 			pst.setString(2, mdp);
 			
 			rs = pst.executeQuery();
+			
 			if(rs.next()) {
 				rep = rs.getString(1);
 			}
+			
 			rs.close();
 			pst.close();
 			
-		}catch(SQLException erreurConnexionUser) {
+		}
+		catch(SQLException erreurConnexionUser) {
 			System.out.println("probleme lors de l'affichage ");
 		}
+		
 		return rep;		
 	}
 	
