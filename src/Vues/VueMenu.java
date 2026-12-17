@@ -5,6 +5,8 @@ import java.awt.*;
 
 public class VueMenu extends JFrame {
 
+	
+	
     public VueMenu() {
 
         this.setTitle("Site Fripouille");

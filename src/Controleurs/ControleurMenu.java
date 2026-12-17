@@ -10,7 +10,6 @@ import javax.swing.JOptionPane;
 
 public class ControleurMenu /*implements ActionListener*/ {
 
-    private VueConnexion vueCo;
     private VueMenu vueMenu;
 
     public ControleurMenu(VueMenu uneVueMenu) {
@@ -19,6 +18,4 @@ public class ControleurMenu /*implements ActionListener*/ {
 
     }
 	
-    
-		
 }

@@ -37,8 +37,7 @@ public class ControleurConnexion implements ActionListener {
 			
 			// MODIFICATION IF AVEC INFO DU MODELE / DE LA BDD
 			if (Modele.verifUser(user, MDP)) {
-				//this.ControleurConnexion = new ControleurMenu(/* A COMPLETER */);
-				System.out.println("Correcte");
+				new ControleurMenu(new VueMenu());
 			}
 			else {
 				JOptionPane.showMessageDialog(null,"Identifiants incorrectes, veuillez réessayer");
