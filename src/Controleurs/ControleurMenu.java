@@ -10,11 +10,13 @@ import javax.swing.JOptionPane;
 
 public class ControleurMenu /*implements ActionListener*/ {
 
-    private VueMenu vueMenu;
+    private VueMenu laVue;
+    
+    public ControleurMenu(VueMenu uneVue) {
 
-    public ControleurMenu(VueMenu uneVueMenu) {
-
-        this.vueMenu = uneVueMenu;
+        this.laVue = uneVue;
+        
+        
 
     }
 	

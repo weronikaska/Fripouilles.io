@@ -14,6 +14,7 @@ public class VueConnexion extends JFrame {
 	private JTextField utilisateur;
 	private JPasswordField motDePasse;
 	private JButton boutonConnexion;
+	private JPanel panel;
 
 
 	public VueConnexion() {
@@ -26,7 +27,7 @@ public class VueConnexion extends JFrame {
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
-		JPanel panel = new JPanel(new GridLayout(4, 2, 10, 10)); //organisation en forme de grille -> 4lignes , 2 colonnes, 10 pixels d'espaces horizontal et verticale
+		panel = new JPanel(new GridLayout(4, 2, 10, 10)); //organisation en forme de grille -> 4lignes , 2 colonnes, 10 pixels d'espaces horizontal et verticale
 		
 		panel.add(new JLabel("Utilisateur :")); 
 		
@@ -52,6 +53,10 @@ public class VueConnexion extends JFrame {
 		
 		setVisible(true); 
 		
+	}
+
+	public void suppressionVue() {
+		setVisible(false);
 	}
 	
 	public JButton getConnexionBouton() {

@@ -38,6 +38,7 @@ public class ControleurConnexion implements ActionListener {
 			// MODIFICATION IF AVEC INFO DU MODELE / DE LA BDD
 			if (Modele.verifUser(user, MDP)) {
 				new ControleurMenu(new VueMenu());
+				this.vue.suppressionVue();
 			}
 			else {
 				JOptionPane.showMessageDialog(null,"Identifiants incorrectes, veuillez réessayer");
