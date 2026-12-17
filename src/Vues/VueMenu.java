@@ -8,9 +8,11 @@ public class VueMenu extends JFrame {
 	private JMenuBar barreMenu;
 	private JMenuBar secondMenu;
 	private JMenuBar troisMenu;
+	
 	private JMenu menuGestion;
 	private JMenu deuxMenu;
 	private JMenu unTrois;
+	
 	private JMenuItem utilse;
 	private JMenuItem user;
 	private JMenuItem oui;

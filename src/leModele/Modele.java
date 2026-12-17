@@ -64,7 +64,7 @@ public class Modele {
 	 *----------------------Patie utilisateur ---------------------------------
 	 *
 	 */
-	
+
 	
 	//-----------------CONNEXION DE L'UTLISATEUR-------------------- 
 	public static boolean verifUser(String login, String mdp) {

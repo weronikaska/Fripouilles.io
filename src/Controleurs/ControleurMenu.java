@@ -18,6 +18,5 @@ public class ControleurMenu /*implements ActionListener*/ {
 
     }
     
-    
 	
 }

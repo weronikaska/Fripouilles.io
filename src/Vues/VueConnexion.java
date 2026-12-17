@@ -50,6 +50,7 @@ public class VueConnexion extends JFrame {
 		
 	}
 
+	
 	public void suppressionVue() {
 		setVisible(false);
 	}
