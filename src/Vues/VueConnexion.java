@@ -3,44 +3,53 @@ package Vues;
 import Controleurs.*;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
-import javax.swing.*;
+import java.awt.event.ActionListener;
 
 
-public class VueConnexion extends JPanel {
+public class VueConnexion extends JFrame {
 	
+
+	private static final long serialVersionUID = 1L;
 	private JTextField utilisateur;
 	private JPasswordField motDePasse;
 
 
-	
-	
-	public VueConnexion () {
+	public VueConnexion() {
 		
-		this.setLayout(new GridLayout(4, 2, 10, 10)); //organisation en forme de grille -> 4lignes , 2 colonnes, 10 pixels d'espaces horizontal et verticale
+		this.setTitle("Site Loca'SIO");
+
+        this.setSize(400, 350);
+
+        this.setLocationRelativeTo(null);
+
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
-		add(new JLabel("Utilisateur :")); 
+		JPanel panel = new JPanel(new GridLayout(4, 2, 10, 10)); //organisation en forme de grille -> 4lignes , 2 colonnes, 10 pixels d'espaces horizontal et verticale
+		
+		panel.add(new JLabel("Utilisateur :")); 
 		
 		utilisateur = new JTextField();
 		
-		add(utilisateur);
+		panel.add(utilisateur);
 		
 		
-		add(new JLabel("Mot de Passe :"));
+		panel.add(new JLabel("Mot de Passe :"));
 		
 		motDePasse = new JPasswordField();
 		
-		add(motDePasse);
+		panel.add(motDePasse);
 		
 		
 		JButton boutonConnexion = new JButton("Connexion");
 		
-		add(new JLabel());
+		panel.add(new JLabel());
 		
-		add(boutonConnexion);
+		panel.add(boutonConnexion);
 		
 		boutonConnexion.addActionListener(new ActionConnexion());
+		
+		this.add(panel);
 		
 		setVisible(true); 
 		
@@ -64,7 +73,7 @@ public class VueConnexion extends JPanel {
 				//VueMenu.afficherPanel(new VueMenu(/* A COMPLETER */));
 			}
 			else {
-				JOptionPane.showMessageDialog(null,"identifiants incorrectes");
+				JOptionPane.showMessageDialog(null,"Identifiants incorrectes, veuillez réessayer");
 			}
 			
 		}
