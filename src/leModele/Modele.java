@@ -61,7 +61,7 @@ public class Modele {
 	
 	/*
 	 * 
-	 *----------------------Patie utlisateur ---------------------------------
+	 *----------------------Patie utilisateur ---------------------------------
 	 *
 	 */
 	
@@ -216,5 +216,5 @@ public class Modele {
 		return lesTailles;
 	
 	}
-
+	
 }
