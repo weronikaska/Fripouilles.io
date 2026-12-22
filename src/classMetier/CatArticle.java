@@ -1,11 +1,11 @@
 package classMetier;
 
-public class CatVetement {
+public class CatArticle {
 	
 	private String libelleCat;
 	
 	
-	public CatVetement(String unLibelle) {
+	public CatArticle(String unLibelle) {
 		this.libelleCat = unLibelle;
 	}
 	

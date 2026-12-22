@@ -9,6 +9,7 @@ import java.sql.Statement;
 
 import java.util.ArrayList;
 
+import classMetier.Couleur;
 import classMetier.Taille;
 
 public class Modele {
@@ -27,12 +28,12 @@ public class Modele {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			
 			connexion = DriverManager.getConnection("jdbc:mysql://172.16.203.101/Fripouille?zeroDateTimeBehavior=CONVERT_TO_NULL&serverTimezone=UTC", "sio", "slam");
-			st = connexion.createStatement(); //objet qui va nous permettre d'executé des requete
+			st = connexion.createStatement(); //objet qui va nous permettre d'executÃ© des requete
 
 		}
 	 
 		catch(ClassNotFoundException erreur) {
-			System.out.println("Le driver n'est pas chargé");
+			System.out.println("Le driver n'est pas chargÃ©");
 	
 		}
 		
@@ -214,6 +215,35 @@ public class Modele {
 	    }
 
 		return lesTailles;
+	
+	}
+	
+<<<<<<< HEAD
+	/*--------------------PARTIE COULEUR-------------------*/
+	
+	
+	//-----------------Pour afficher la liste deroulante des couleurs  -------------------- 
+	public static ArrayList<Couleur> getCouleur(){
+		ArrayList<Couleur> lesCouleurs = new ArrayList <Couleur>();
+		String req = null;
+		String uneCouleur = null;
+		try {
+			rs = st.executeQuery(req);
+			while(rs.next()) {
+				uneCouleur = rs.getString("laCouleur");
+				Couleur laCouleurV = new Couleur(uneCouleur);
+				lesCouleurs.add(laCouleurV);
+			}
+			rs.close();
+		}catch(SQLException erreurAffichage) {
+			 System.out.println("erreur d'affichage de la liste ");
+		}
+		
+		for (Couleur laCouleurV : lesCouleurs) {
+	        System.out.println("La couleur = " + laCouleurV.getLaCouleur()+ ".");
+	    }
+
+		return lesCouleurs;
 	
 	}
 	
