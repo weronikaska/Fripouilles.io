@@ -48,7 +48,7 @@ public class VueMenu extends JFrame {
         
         setJMenuBar(secondMenu);
         
-        
+         
         // FORMALISE ATTENDU POUR MENU
         
         this.barreMenu = new JMenuBar();
