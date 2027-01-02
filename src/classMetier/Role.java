@@ -26,6 +26,6 @@ public class Role {
 	}
 	
 	public String toString() {
-		return "id du role: "+this.idRole+", le role:"+this.libelleRole;
+		return this.libelleRole;
 	}
 }

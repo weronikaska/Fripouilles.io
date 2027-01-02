@@ -1,30 +1,58 @@
 package classMetier;
 
-public class Article {
+public abstract class Article {
+	private String libelle;
+	private float prix;
+	private CatArticle laCat;
 	private Taille laTaille;
 	private Couleur laCouleur;
 	private EtatArticle lEtat;
-	private CatArticle laCat;
-	private Catalogue leCatalogue;
-	private float prix;
 	
 	
-	public Article(Taille uneTaille, Couleur uneCouleur, EtatArticle unEtat, CatArticle uneCat, Catalogue unCatalogue, float unPrix ) {
+	public Article(String leLibelle, float lePrix, Taille uneTaille, Couleur uneCouleur, EtatArticle unEtat, CatArticle uneCat, float unPrix ) {
+		this.libelle = leLibelle;
+		this.prix = lePrix;
 		this.laTaille = uneTaille;
 		this.laCouleur = uneCouleur;
 		this.lEtat = unEtat;
 		this.laCat = uneCat;
-		this.leCatalogue = unCatalogue;
-		this.prix = unPrix;
+		this.prix = unPrix;	
 	}
 	
+
+	
+	public String getLibelle() {
+		return this.libelle;
+	}
+
+
+	public void setLibelle(String leLibelle) {
+		this.libelle = leLibelle;
+	}
+
+
+
+	public float getPrix() {
+		return this.prix;
+	}
+
+
+
+	public void setPrix(float lePrix) {
+		this.prix = lePrix;
+	}
+
+
+
 	public Taille getLaTaille() {
 		return this.laTaille;
 	}
 	
+	
 	public void setLaTaille(Taille uneTaille) {
 		this.laTaille = uneTaille;
 	}
+	
 	
 	public Couleur getLaCouleur() {
 		return this.laCouleur;
@@ -34,6 +62,7 @@ public class Article {
 		this.laCouleur = uneCouleur;
 	}
 	
+	
 	public EtatArticle getlEtat() {
 		return this.lEtat;
 	}
@@ -42,6 +71,7 @@ public class Article {
 		this.lEtat = unEtat;
 	}
 	
+	
 	public CatArticle getLaCat() {
 		return this.laCat;
 	}
@@ -49,14 +79,16 @@ public class Article {
 	public void setLaCat(CatArticle uneCat) {
 		this.laCat = uneCat;
 	}
+
+
 	
-	public Catalogue getLeCatalogue() {
-		return this.leCatalogue;
+	
+	public String toString() {
+		return "libelle=" + libelle + ", prix=" + prix + ", laCat=" + laCat + ", laTaille=" + laTaille
+				+ ", laCouleur=" + laCouleur + ", lEtat=" + lEtat + ".";
 	}
 	
-	public void setLeCatalogue(Catalogue unCatalogue) {
-		this.leCatalogue = unCatalogue;
-	}
 	
 	
-}
+	
+}}

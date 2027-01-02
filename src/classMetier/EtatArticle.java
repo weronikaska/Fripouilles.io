@@ -1,12 +1,26 @@
 package classMetier;
 
 public class EtatArticle {
-private String lEtat;
+	private int idEtat;
+	private String lEtat;
 	
-	public EtatArticle(String unEtat) {
+	public EtatArticle(int unIdEtat, String unEtat) {
+		this.idEtat = unIdEtat;
 		this.lEtat = unEtat;
 	}
 	
+	
+	
+	public int getIdEtat() {
+		return this.idEtat;
+	}
+
+	public void setIdEtat(int unIdEtat) {
+		this.idEtat = unIdEtat;
+	}
+
+
+
 	public String getEtatArticle() {
 		return this.lEtat;
 	}
@@ -16,6 +30,6 @@ private String lEtat;
 	}
 	
 	public String toString() {
-		return "L'etat = "+this.lEtat+".";
+		return this.lEtat;
 	}
 }

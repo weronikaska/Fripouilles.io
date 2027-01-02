@@ -56,9 +56,9 @@ public class VueMenu extends JFrame {
         
         this.menuGestion = new JMenu("Gestion des menus");
         
-        this.utilse = new JMenuItem("Premier Menu");
-        this.user = new JMenuItem("Deuxieme Menu");
-        this.oui = new JMenuItem("Troisieme Menu");
+        this.utilse = new JMenuItem("Catalogue");
+        this.user = new JMenuItem("Article et vente");
+        this.oui = new JMenuItem("Benevole");
         
         menuGestion.add(utilse);
 		
@@ -74,5 +74,18 @@ public class VueMenu extends JFrame {
         setVisible(true);
 
     }
+    
+    public JMenuItem getItemArticleVente() {
+        return user;   
+    }
+    
+    public JMenuItem getItemCatalogue() {
+        return utilse;   
+    }
+    
+    public JMenuItem getItemBenevole() {
+        return oui;   
+    }
+    
 
 }

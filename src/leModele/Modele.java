@@ -6,9 +6,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-
 import java.util.ArrayList;
 
+// import des class metier
+import classMetier.Catalogue;
 import classMetier.Couleur;
 import classMetier.Taille;
 
@@ -27,7 +28,9 @@ public class Modele {
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			
-			connexion = DriverManager.getConnection("jdbc:mysql://172.16.203.101/Fripouille?zeroDateTimeBehavior=CONVERT_TO_NULL&serverTimezone=UTC", "sio", "slam");
+			//connexion = DriverManager.getConnection("jdbc:mysql://172.16.203.101/Fripouille?zeroDateTimeBehavior=CONVERT_TO_NULL&serverTimezone=UTC", "sio", "slam");
+			connexion = DriverManager.getConnection("jdbc:mysql://localhost/fripouilles?zeroDateTimeBehavior=CONVERT_TO_NULL&serverTimezone=UTC", "root", "");
+
 			st = connexion.createStatement(); //objet qui va nous permettre d'executé des requete
 
 		}
@@ -91,6 +94,7 @@ public class Modele {
 			
 		}
 		catch(SQLException erreurVerifUser) {
+			
 			System.out.println("Erreur lors de la connexion");
 		}
 		
@@ -218,7 +222,6 @@ public class Modele {
 	
 	}
 	
-<<<<<<< HEAD
 	/*--------------------PARTIE COULEUR-------------------*/
 	
 	
@@ -247,4 +250,31 @@ public class Modele {
 	
 	}
 	
+	/*----------------------------PARTIE CATALOGUE-----------------*/
+	
+	
+	//----------------affichage du catalogue--------------
+	
+	/*public static ArrayList<Catalogue> getCatalogue(){
+		ArrayList<Catalogue> lesArticles = new ArrayList <Catalogue>();
+		String req = null;
+		String uneCouleur = null;
+		try {
+			rs = st.executeQuery(req);
+			while(rs.next()) {
+				uneCouleur = rs.getString("laCouleur");
+				Couleur laCouleurV = new Couleur(uneCouleur);
+				lesCouleurs.add(laCouleurV);
+			}
+			rs.close();
+		}catch(SQLException erreurAffichage) {
+			 System.out.println("erreur d'affichage de la liste ");
+		}
+		
+		for (Couleur laCouleurV : lesCouleurs) {
+	        System.out.println("La couleur = " + laCouleurV.getLaCouleur()+ ".");
+	    }
+
+		return lesCouleurs;
+	}*/
 }

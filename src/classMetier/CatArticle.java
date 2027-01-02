@@ -1,14 +1,27 @@
 package classMetier;
 
 public class CatArticle {
-	
+	private int idCat;
 	private String libelleCat;
 	
 	
-	public CatArticle(String unLibelle) {
+	public CatArticle(int id, String unLibelle) {
+		this.idCat = id;
 		this.libelleCat = unLibelle;
 	}
 	
+	
+	
+	public int getIdCat() {
+		return this.idCat;
+	}
+
+	public void setIdCat(int id) {
+		this.idCat = id;
+	}
+
+
+
 	public String getLibelleCat() {
 		return this.libelleCat;
 	}
@@ -18,6 +31,6 @@ public class CatArticle {
 	}
 	 
 	public String toString() {
-		return "la categorie = "+this.libelleCat+ ".";
+		return this.libelleCat;
 	}
 }

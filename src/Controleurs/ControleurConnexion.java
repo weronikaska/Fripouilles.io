@@ -40,7 +40,7 @@ public class ControleurConnexion implements ActionListener {
 				this.vue.suppressionVue();
 			}
 			else {
-				JOptionPane.showMessageDialog(null,"Identifiants incorrectes, veuillez réessayer");
+				JOptionPane.showMessageDialog(null,"Identifiants incorrectes, veuillez rï¿½essayer");
 			}
 			
 	}
